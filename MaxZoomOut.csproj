@@ -10,6 +10,12 @@
     <DebugType>portable</DebugType>
   </PropertyGroup>
 
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll"
+          DestinationFolder="$(MSBuildProjectDirectory)\..\..\BepInEx\plugins"
+          OverwriteReadOnlyFiles="true" />
+  </Target>
+
   <ItemGroup>
     <Reference Include="BepInEx">
       <HintPath>..\..\BepInEx\core\BepInEx.dll</HintPath>
